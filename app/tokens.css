@@ -1,0 +1,124 @@
+/* =====================================================================
+ * Financial Bot · Design Tokens
+ * ---------------------------------------------------------------------
+ * 两层令牌体系：
+ *   Layer 1 — 原始色板（只定义，组件不直接引用）
+ *   Layer 2 — 语义令牌（组件只消费这一层）
+ *
+ * 本文件在 globals.css 之前引入，作为整套视觉的地基。
+ * 现阶段为「增量」：只新增令牌、不覆盖 globals.css 已有的 :root 变量，
+ * 因此引入后现有视觉默认保持不变。
+ * ===================================================================== */
+
+:root {
+  /* ---- Layer 1 · 原始色板（Tonal Slate + Single Accent Indigo-600） ---- */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-900: #0f172a;
+
+  /* 唯一主强调色（Indigo） */
+  --indigo-50: #eef2ff;
+  --indigo-200: #c7d2fe;
+  --indigo-400: #818cf8;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+
+  /* 向后兼容别名（统一映射到 Tonal Slate + Indigo） */
+  --clay-400: var(--indigo-400);
+  --clay-500: var(--indigo-600);
+  --clay-600: var(--indigo-700);
+  --teal-400: var(--indigo-400);
+  --teal-500: var(--indigo-600);
+  --teal-600: var(--indigo-700);
+  --sand-50: #ffffff;
+  --sand-100: var(--slate-50);
+  --sand-200: var(--slate-100);
+  --sand-300: var(--slate-200);
+
+  /* 文字色阶 */
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-600: #475569;
+  --ink-500: #64748b;
+  --ink-300: #94a3b8;
+
+  /* 行情涨跌原始色 & 语义状态色 */
+  --rise-green: #059669;
+  --fall-red: #e11d48;
+  --white: #ffffff;
+
+  /* ---- Layer 2 · Tonal Surface 语义令牌 -------------------------- */
+  --bg-canvas: #f8fafc;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --surface-subtle: #f1f5f9;
+  --border-subtle: rgba(226, 232, 240, 0.85);
+  --border-strong: rgba(203, 213, 225, 0.9);
+  --divider: #f1f5f9;
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-border: rgba(199, 210, 254, 0.85);
+  --accent-focus: #818cf8;
+  --accent-ring: rgba(238, 242, 255, 0.95);
+
+  --status-success: #10b981;
+  --status-success-bg: #ecfdf5;
+  --status-success-ink: #047857;
+  --status-success-border: rgba(167, 243, 208, 0.85);
+  --status-warn: #f59e0b;
+  --status-warn-bg: #fffbeb;
+  --status-warn-ink: #b45309;
+  --status-warn-border: rgba(253, 230, 138, 0.85);
+  --status-error: #f43f5e;
+  --status-error-bg: #fff1f2;
+  --status-error-ink: #be123c;
+  --status-error-border: rgba(254, 205, 211, 0.85);
+
+  --shadow-card: 0 2px 12px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+  --shadow-float: 0 12px 32px -4px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+
+  --radius-panel: 16px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+
+  /* 行情方向色（默认国际惯例；CN 可通过 data-market-color="cn" 切换） */
+  --color-up: var(--rise-green);
+  --color-down: var(--fall-red);
+  --color-flat: var(--ink-500);
+
+  /* ---- 间距刻度（4px 基准，统一垂直韵律） --------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- 字体 ---------------------------------------------------- */
+  /* 数字专用：价格、涨跌幅、成交量等表格化数字用等宽，对齐更稳 */
+  --font-numeric: "SF Mono", "JetBrains Mono", "Roboto Mono", "DejaVu Sans Mono",
+    ui-monospace, "Menlo", "Consolas", monospace;
+}
+
+/* A 股惯例：红涨绿跌 —— 切换 <html data-market-color="cn"> 即可全局生效 */
+:root[data-market-color="cn"] {
+  --color-up: var(--fall-red);
+  --color-down: var(--rise-green);
+}
+
+/* 显式国际惯例（可选标注，等价于默认值） */
+:root[data-market-color="intl"] {
+  --color-up: var(--rise-green);
+  --color-down: var(--fall-red);
+}

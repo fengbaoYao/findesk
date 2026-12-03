@@ -1,0 +1,8 @@
+**
+!api/
+!api/**/*.py
+!deploy/
+!deploy/public_notebook/
+!deploy/public_notebook/app.py
+!deploy/public_notebook/seed.py
+!deploy/public_notebook/review.py

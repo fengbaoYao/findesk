@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: notebook
+      POSTGRES_PASSWORD: ${NOTEBOOK_DB_PASSWORD:?}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d notebook']
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  rest:
+    image: postgrest/postgrest:v12.2.12
+    restart: unless-stopped
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${NOTEBOOK_DB_PASSWORD:?}@db/notebook
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${NOTEBOOK_JWT_SECRET:?}
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/public_notebook/Dockerfile
+    restart: unless-stopped
+    env_file: runtime.env
+    environment:
+      PUBLIC_NOTEBOOK_ENABLED: '1'
+      PUBLIC_NOTEBOOK_POSTGREST_URL: http://rest:3000
+      PUBLIC_NOTEBOOK_POSTGREST_TOKEN: ${NOTEBOOK_POSTGREST_TOKEN:?}
+    ports:
+      - '127.0.0.1:18104:8000'
+
+volumes:
+  postgres:
